@@ -1,0 +1,64 @@
+@prefix ex: <http://example.org/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+# 이야기 정의
+ex:Byeoljubujeon a ex:Story ;
+    rdfs:label "별주부전" ;
+    ex:hasCharacter ex:DragonKing, ex:Turtle, ex:Rabbit ;
+    ex:hasEvent ex:Illness, ex:JourneyToLand, ex:Deception, ex:Escape ;
+    ex:hasMoral ex:Wisdom .
+
+# 등장인물 정의
+ex:DragonKing a ex:Character ;
+    rdfs:label "용왕" ;
+    ex:trait "아픔", "귄위적" ;
+    ex:needs ex:RabbitLiver ;
+    ex:livesIn ex:DragonPalace .
+
+ex:Turtle a ex:Character ;
+    rdfs:label "별주부(자라)" ;
+    ex:trait "충성심", "성실함" ;
+    ex:mission "토끼의 간 구하기" .
+
+ex:Rabbit a ex:Character ;
+    rdfs:label "토끼" ;
+    ex:trait "지혜로움", "빠름" ;
+    ex:livesIn ex:Land .
+
+# 사물/개념 정의
+ex:RabbitLiver a ex:Item ;
+    rdfs:label "토끼의 간" ;
+    ex:description "용왕의 병을 고칠 수 있는 약" .
+
+ex:DragonPalace a ex:Location ;
+    rdfs:label "용궁" .
+
+ex:Land a ex:Location ;
+    rdfs:label "육지" .
+
+# 사건 정의
+ex:Illness a ex:Event ;
+    rdfs:label "용왕의 병" ;
+    ex:participant ex:DragonKing ;
+    ex:description "용왕이 깊은 병에 걸리다." .
+
+ex:JourneyToLand a ex:Event ;
+    rdfs:label "육지행" ;
+    ex:participant ex:Turtle ;
+    ex:description "별주부가 토끼를 찾아 육지로 가다." .
+
+ex:Deception a ex:Event ;
+    rdfs:label "토끼의 꾀" ;
+    ex:participant ex:Rabbit, ex:DragonKing ;
+    ex:description "토끼가 간을 육지에 두고 왔다고 거짓말하다." .
+
+ex:Escape a ex:Event ;
+    rdfs:label "토끼의 탈출" ;
+    ex:participant ex:Rabbit, ex:Turtle ;
+    ex:outcome "토끼가 살아서 도망치다." .
+
+# 교훈
+ex:Wisdom a ex:Moral ;
+    rdfs:label "지혜와 기지" ;
+    ex:description "위기 상황에서도 침착하게 대처하는 지혜." .

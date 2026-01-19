@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>별주부전 지식 그래프 & AI 채팅</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;700&family=Outfit:wght@300;500;700&display=swap"
+        rel="stylesheet">
+    <script type="text/javascript" src="https://unpkg.com/vis-network/standalone/umd/vis-network.min.js"></script>
+    <script src="https://unpkg.com/n3/browser/n3.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>별주부전 지식 그래프</h1>
+            <p>용궁 속 이야기 구조를 한눈에 살펴보세요</p>
+        </header>
+
+        <main>
+            <section class="graph-section">
+                <div id="mynetwork"></div>
+                <div class="legend">
+                    <div class="legend-item"><span class="dot character"></span>등장인물</div>
+                    <div class="legend-item"><span class="dot item"></span>사물/장소</div>
+
+                </div>
+            </section>
+
+            <section class="chat-section">
+                <div class="chat-header">
+                    <h2>🐢 용궁 AI 챗봇</h2>
+                    <p>별주부전 이야기에 대해 물어보세요!</p>
+                </div>
+                <div class="chat-window" id="chat-window">
+                    <div class="message bot">
+                        <div class="avatar">🐢</div>
+                        <div class="text">어서오세요, 용궁에 오신 것을 환영합니다. 무엇이 궁금하신가요?</div>
+                    </div>
+                </div>
+                <div class="chat-input-area">
+                    <input type="text" id="user-input" placeholder="예: 용왕이 무엇이 필요했나요?"
+                        onkeypress="handleKeyPress(event)">
+                    <button onclick="sendMessage()">전송</button>
+                </div>
+                <div class="suggested-questions">
+                    <button onclick="setInput('누가 누구를 속였나?')">누가 누구를 속였나?</button>
+                    <button onclick="setInput('별주부와 용왕의 관계는?')">별주부와 용왕의 관계는?</button>
+                    <button onclick="setInput('토끼는 어떻게 됐어?')">토끼는 어떻게 됐어?</button>
+                </div>
+            </section>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>

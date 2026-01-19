@@ -1,0 +1,107 @@
+@prefix ex: <http://example.org/byuljubujeon/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+
+#################################
+# 작품
+#################################
+
+ex:ByulJubuJeon rdf:type ex:ClassicTale ;
+    ex:title "별주부전" ;
+    ex:genre "고전 우화" ;
+    ex:theme "지혜와 권력의 대비" ;
+    ex:hasCharacter ex:DragonKing,
+                    ex:Turtle,
+                    ex:Rabbit ;
+    ex:hasEvent ex:E1,
+                ex:E2,
+                ex:E3,
+                ex:E4,
+                ex:E5 .
+
+#################################
+# 등장인물
+#################################
+
+ex:DragonKing rdf:type ex:Character ;
+    ex:role "지배자" ;
+    ex:status "용궁의 왕" ;
+    ex:hasPowerOver ex:Turtle ;
+    ex:desires ex:RabbitLiver .
+
+ex:Turtle rdf:type ex:Character ;
+    ex:role "충신" ;
+    ex:status "사자(使者)" ;
+    ex:isLoyalTo ex:DragonKing ;
+    ex:deceivedBy ex:Rabbit .
+
+ex:Rabbit rdf:type ex:Character ;
+    ex:role "피지배자" ;
+    ex:status "육지 동물" ;
+    ex:isTargetOf ex:DragonKing ;
+    ex:usesStrategy ex:Deception ;
+    ex:outwits ex:Turtle .
+
+#################################
+# 객체(대상)
+#################################
+
+ex:RabbitLiver rdf:type ex:Object ;
+    ex:description "용왕의 병을 고칠 수 있다고 여겨진 대상" .
+
+ex:Deception rdf:type ex:Strategy ;
+    ex:description "거짓말을 통해 위기를 벗어나는 지혜" .
+
+#################################
+# 사건(Event) – 인과 구조
+#################################
+
+# 사건 1: 용왕의 발병
+ex:E1 rdf:type ex:Event ;
+    ex:eventType "질병 발생" ;
+    ex:hasActor ex:DragonKing ;
+    ex:hasCause ex:UnknownIllness ;
+    ex:resultsIn ex:E2 .
+
+# 사건 2: 토끼 간이 필요하다는 판단
+ex:E2 rdf:type ex:Event ;
+    ex:eventType "치료 방법 제시" ;
+    ex:hasActor ex:DragonKing ;
+    ex:requires ex:RabbitLiver ;
+    ex:leadsTo ex:E3 .
+
+# 사건 3: 자라에게 명령
+ex:E3 rdf:type ex:Event ;
+    ex:eventType "명령" ;
+    ex:hasActor ex:DragonKing ;
+    ex:hasRecipient ex:Turtle ;
+    ex:hasPurpose "토끼를 용궁으로 데려오기" ;
+    ex:resultsIn ex:E4 .
+
+# 사건 4: 자라의 설득과 토끼의 이동
+ex:E4 rdf:type ex:Event ;
+    ex:eventType "이동 및 기만" ;
+    ex:hasActor ex:Turtle ;
+    ex:hasCoActor ex:Rabbit ;
+    ex:usesStrategy ex:FalsePromise ;
+    ex:leadsTo ex:E5 .
+
+# 사건 5: 토끼의 꾀와 탈출
+ex:E5 rdf:type ex:Event ;
+    ex:eventType "기지 발휘" ;
+    ex:hasActor ex:Rabbit ;
+    ex:usesStrategy ex:Deception ;
+    ex:deceives ex:Turtle ;
+    ex:hasResult ex:RabbitSurvival .
+
+#################################
+# 추가 개념
+#################################
+
+ex:UnknownIllness rdf:type ex:Cause ;
+    ex:description "용왕의 병의 원인은 명확하지 않음" .
+
+ex:FalsePromise rdf:type ex:Strategy ;
+    ex:description "용궁의 부귀를 약속하여 토끼를 속임" .
+
+ex:RabbitSurvival rdf:type ex:Result ;
+    ex:description "토끼가 목숨을 건짐" .
